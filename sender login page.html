@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sender Login - Parcel Service</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #3cdb33;
+      color: #333;
+      
+      flex-direction: column;
+      
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Header Banner */
+    .header {
+      width: 100%;
+      background: #65df90;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      gap: 25px;
+      box-shadow: 0 4px 10px rgba(121, 132, 211, 0.2);
+      z-index: 2;
+    }
+
+    .header img {
+      height: 60px;
+      transition: transform 0.3s ease-in-out;
+    }
+
+    .header img:hover {
+      transform: scale(1.15);
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      margin: 25px 0;
+      color: #fff;
+      z-index: 1;
+      perspective: 800px;
+    }
+
+    .timeline-step {
+      text-align: center;
+      position: relative;
+      background: #79d99b;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.4);
+      transform: rotateY(0deg) rotateX(0deg);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .timeline-step:hover {
+      transform: rotateY(15deg) rotateX(10deg) scale(1.1);
+      box-shadow: 0 12px 30px rgba(0, 195, 255, 0.8);
+    }
+
+    .timeline-step img {
+      width: 65px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.4));
+    }
+
+    .timeline-step div {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .timeline-step::after {
+      content: '';
+      position: absolute;
+      top: 40%;
+      right: -45px;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, #00c3ff, #007BFF);
+      box-shadow: 0 0 10px #00c3ff;
+    }
+
+    .timeline-step:last-child::after {
+      display: none;
+    }
+
+    /* Background with 3D cubes */
+    .background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      perspective: 1000px;
+    }
+
+    .cube {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      transform-style: preserve-3d;
+      animation: rotateCube 12s infinite linear, float 15s infinite linear;
+      opacity: 0.7;
+    }
+
+    .cube div {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: url('https://cdn-icons-png.flaticon.com/512/679/679720.png') no-repeat center/contain;
+    }
+
+    .cube .front  { transform: rotateY(0deg) translateZ(30px); }
+    .cube .back   { transform: rotateY(180deg) translateZ(30px); }
+    .cube .right  { transform: rotateY(90deg) translateZ(30px); }
+    .cube .left   { transform: rotateY(-90deg) translateZ(30px); }
+    .cube .top    { transform: rotateX(90deg) translateZ(30px); }
+    .cube .bottom { transform: rotateX(-90deg) translateZ(30px); }
+
+    @keyframes rotateCube {
+      from { transform: rotateX(0deg) rotateY(0deg); }
+      to   { transform: rotateX(360deg) rotateY(360deg); }
+    }
+
+    @keyframes float {
+      0% { top: 100%; }
+      100% { top: -120px; }
+    }
+
+    /* Form container */
+    .container {
+      background: #d0f44e;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(176, 200, 181, 0.4);
+      width: 420px;
+      margin-top: 20px;
+      z-index: 1;
+      
+    }
+
+    .page-center{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin: 10px 0 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    input[type="file"] {
+      border: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease-in-out;
+    }
+
+    button:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+
+    .section-title {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #444;
+      border-bottom: 2px solid #007BFF;
+      padding-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+
+   <header>
+    <nav><h1>Smart peer-to-peer parcel delivery</h1>
+    
+      <ul class="nav-opt">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="home.html#about">About</a></li>
+      <li><a href="home.html#working">How It Works</a></li>
+      <li><a href="sender login page.html">Send Parcel</a></li>
+      <li><a href="traveler login page.html">Become a Traveler</a></li>
+      <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Header with parcel images -->
+  <div class="header">
+    <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="Courier">
+    <img src="https://cdn-icons-png.flaticon.com/512/2599/2599597.png" alt="Delivery Truck">
+    <img src="https://cdn-icons-png.flaticon.com/512/679/679720.png" alt="Parcel Box">
+  </div>
+
+  <!-- Parcel Timeline with 3D effect -->
+  <div class="timeline">
+    <div class="timeline-step">
+      <img src="https://cdn-icons-png.flaticon.com/512/1077/1077114.png" alt="Sender">
+      <div>Sender</div>
+    </div>
+    <div class="timeline-step">
+      <img src="https://cdn-icons-png.flaticon.com/512/679/679720.png" alt="Parcel">
+      <div>Parcel</div>
+    </div>
+    <div class="timeline-step">
+      <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" alt="Traveler">
+      <div>Traveler</div>
+    </div>
+    <div class="timeline-step">
+      <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="Recipient">
+      <div>Recipient</div>
+    </div>
+  </div>
+
+  <!-- Floating 3D parcels -->
+  <div class="background">
+    <div class="cube" style="left: 15%; animation-delay: 0s;">
+      <div class="front"></div><div class="back"></div><div class="right"></div>
+      <div class="left"></div><div class="top"></div><div class="bottom"></div>
+    </div>
+    <div class="cube" style="left: 45%; animation-delay: 5s;">
+      <div class="front"></div><div class="back"></div><div class="right"></div>
+      <div class="left"></div><div class="top"></div><div class="bottom"></div>
+    </div>
+    <div class="cube" style="left: 75%; animation-delay: 10s;">
+      <div class="front"></div><div class="back"></div><div class="right"></div>
+      <div class="left"></div><div class="top"></div><div class="bottom"></div>
+    </div>
+  </div>
+
+  <!-- Sender Form -->
+   <div class="page-center">
+  <div class="container">
+    <h2>Sender Login</h2>
+    <form action="#" method="post" enctype="multipart/form-data">
+
+      <!-- Sender Details -->
+      <div class="section-title">Sender Details</div>
+      <label for="senderName">Full Name</label>
+      <input type="text" id="senderName" name="senderName" required>
+
+      <label for="senderEmail">Email</label>
+      <input type="email" id="senderEmail" name="senderEmail" required>
+
+      <label for="senderPhone">Phone</label>
+      <input type="tel" id="senderPhone" name="senderPhone" required>
+
+      <!-- Recipient Details -->
+      <div class="section-title">Recipient Details</div>
+      <label for="recipientName">Full Name</label>
+      <input type="text" id="recipientName" name="recipientName" required>
+
+      <label for="recipientAddress">Address</label>
+      <input type="text" id="recipientAddress" name="recipientAddress" required>
+
+      <label for="recipientPhone">Phone</label>
+      <input type="tel" id="recipientPhone" name="recipientPhone" required>
+
+      <!-- Parcel Details -->
+      <div class="section-title">Parcel Details</div>
+      <label for="parcelSize">Size</label>
+      <select id="parcelSize" name="parcelSize" required>
+        <option value="">--Select Size--</option>
+        <option value="small">Small</option>
+        <option value="medium">Medium</option>
+        <option value="large">Large</option>
+      </select>
+
+      <label for="parcelWeight">Weight (kg)</label>
+      <input type="number" id="parcelWeight" name="parcelWeight" step="0.1" required>
+
+      <label for="parcelPhoto">Upload Photo</label>
+      <input type="file" id="parcelPhoto" name="parcelPhoto" accept="image/*" required>
+
+      <!-- Submit -->
+      <button type="submit">Search Traveler</button>
+    </form>
+  </div></div>
+
+</body>
+</html>

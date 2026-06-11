@@ -1,0 +1,189 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+body{
+    background-image: url("https://t4.ftcdn.net/jpg/02/11/46/21/360_F_211462170_jHVYLBxT3TyldhKCFv4nSDUdu37AA6ok.jpg");
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    opacity: 1;
+    transition: opacity 0.5s;
+    animation: bgZoom 8s infinite alternate ease-in-out;
+   
+    
+    
+}
+
+/* animation keyframes */
+@keyframes bgZoom {
+  0% {
+    background-size: 100%;
+    background-position: center;
+  }
+  50% {
+    background-size: 110%;   /* thoda zoom */
+    background-position: top;
+  }
+  100% {
+    background-size: 100%;
+    background-position: center;
+  }
+}
+
+body.fade-out {
+  opacity: 0;
+}
+
+nav{
+    background-color: rgba(0, 0, 0, 0.664);
+    backdrop-filter: blur(30px);
+    color: white;
+    height: 12vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    position: fixed;
+    z-index: 1000;
+
+}
+
+.nav-opt{
+    display: flex;
+    margin: 50px;
+}
+
+ul li{
+    margin-left: 20px;
+    list-style: none;
+    list-style-position: inside
+    /* padding: 8px; */
+    
+}
+
+ul li a{
+    color: white;
+    text-decoration: none;
+}
+
+ul li a:hover{
+    color: aqua;
+    transition: 0.3s;
+}
+
+.container{
+    min-height: 100vh;
+    background-color: rgba(0, 0, 0, 0.13);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+.card{
+    color: white;
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    background-color: rgba(247, 247, 247, 0.192);
+    width: 600px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.192);
+    border-radius: 1rem;
+    
+}
+
+.card h1{
+    font-size: 40px;
+    padding: 20px;
+}
+
+.card p{
+    font-size: 18px;
+    line-height: 1.8rem;
+}
+
+.ul li{
+    font-size: 20px;
+    padding: 8px;
+}
+
+.box{
+    background-image: url("https://www.shutterstock.com/image-vector/abstract-luxury-golden-glitter-effect-600nw-2225173027.jpg");
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.hero {
+    
+    
+    list-style-position: inside;
+     
+}
+
+.hero li{
+    list-style:circle;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.hero li::before{
+    content: "•";        /* bullet manual */
+  color: rgb(255, 255, 255);        /* bullet ka color */
+  font-size: 1.2em;    /* bullet ka size */
+  margin-right: 8px; 
+}
+
+ .background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+      perspective: 1000px;
+    }
+
+     .cube {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      transform-style: preserve-3d;
+      animation: rotateCube 8s infinite linear, float 6s infinite linear;
+      opacity: 0.7;
+
+    }
+     .cube div {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: url('https://cdn-icons-png.flaticon.com/512/679/679720.png') no-repeat center/contain;
+    }
+
+    .cube .front  { transform: rotateY(0deg) translateZ(30px); }
+    .cube .back   { transform: rotateY(180deg) translateZ(30px); }
+    .cube .right  { transform: rotateY(90deg) translateZ(30px); }
+    .cube .left   { transform: rotateY(-90deg) translateZ(30px); }
+    .cube .top    { transform: rotateX(90deg) translateZ(30px); }
+    .cube .bottom { transform: rotateX(-90deg) translateZ(30px); }
+
+      @keyframes rotateCube {
+      from { transform: rotateX(0deg) rotateY(0deg); }
+      to   { transform: rotateX(360deg) rotateY(360deg); }
+    }
+
+    @keyframes float {
+      0% { top: 100%; }
+      100% { top: -120px; }
+    }
